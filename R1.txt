@@ -1,0 +1,145 @@
+R1
+==============
+enable
+conf t
+interface gigabitEthernet0/1
+ no shutdown
+interface gigabitEthernet0/1.300
+ encapsulation dot1Q 300
+ ip address 21.35.64.2 255.255.248.0
+ ip helper-address 21.35.75.101
+ standby version 2
+ standby 300 ip 21.35.64.1
+ standby 300 priority 100
+ standby 300 preempt
+interface gigabitEthernet0/1.500
+ encapsulation dot1Q 500
+ ip address 21.35.75.34 255.255.255.224
+ ip helper-address 21.35.75.101
+ standby version 2
+ standby 500 ip 21.35.75.33
+ standby 500 priority 100
+ standby 500 preempt
+interface gigabitEthernet0/1.999
+ encapsulation dot1Q 999 native
+ ip address 21.35.75.130 255.255.255.248
+ standby version 2
+ standby 999 ip 21.35.75.129
+ standby 999 priority 100
+ standby 999 preempt
+interface gigabitEthernet0/0/0
+ ip address 21.35.75.102 255.255.255.252
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 21.35.75.101
+===================================
+R2
+================================
+enable
+conf t
+interface gigabitEthernet0/1
+no shutdown
+interface gigabitEthernet0/1.300
+encapsulation dot1Q 300
+ip address 21.35.64.3 255.255.248.0
+ip helper-address 21.35.75.105
+standby version 2
+standby 300 ip 21.35.64.1
+standby 300 priority 110
+standby 300 preempt
+interface gigabitEthernet0/1.500
+encapsulation dot1Q 500
+ip address 21.35.75.35  255.255.255.224
+ip helper-address 21.35.75.105
+standby 500 ip 21.35.75.33
+standby 500 priority 110
+standby 500 preempt
+interface gigabitEthernet0/1.999
+encapsulation dot1Q 999 native
+ip address 21.35.75.131 255.255.255.248
+ip helper-address 21.35.75.105
+standby 999 ip 21.35.75.129
+standby 999 priority 110
+standby 999 preempt
+interface gigabitEthernet0/0/0
+ip address 21.35.75.106 255.255.255.252
+no shutdown 
+ip route 0.0.0.0 0.0.0.0 21.35.75.105
+==================================
+R3-DHCP
+=================================
+enable
+conf t
+Hostname R3-DHCP
+hostname R3-DHCP
+interface gigabitEthernet0/0/0
+ ip address 21.35.75.101 255.255.255.252
+ no shutdown
+interface gigabitEthernet0/1/0
+ ip address 21.35.75.105 255.255.255.252
+ no shutdown
+interface gigabitEthernet0/2/0
+ ip address 21.35.75.97 255.255.255.252
+ no shutdown
+interface gigabitEthernet0/3/0
+ ip address 209.165.200.225 255.255.255.248
+ no shutdown
+
+ip dhcp excluded-address 21.35.64.1 21.35.64.3
+ip dhcp excluded-address 21.35.75.33 21.35.75.35
+ip dhcp excluded-address 21.35.74.1
+ip dhcp excluded-address 21.35.74.129 21.35.74.140
+ip dhcp excluded-address 21.35.75.1
+ip dhcp excluded-address 21.35.75.65
+ip dhcp excluded-address 21.35.72.1 21.35.72.10
+
+ip dhcp pool DOCENTES
+ network 21.35.64.0 255.255.248.0
+ default-router 21.35.64.1
+ dns-server 8.8.8.8
+ip dhcp pool ACADEMICOS
+ network 21.35.75.32 255.255.255.224
+ default-router 21.35.75.33
+ dns-server 8.8.8.8
+ip dhcp pool EMPLEADOS
+ network 21.35.74.0 255.255.255.128
+ default-router 21.35.74.1
+ dns-server 8.8.8.8
+ip dhcp pool SERVIDORES
+ network 21.35.74.128 255.255.255.128
+ default-router 21.35.74.129
+ dns-server 8.8.8.8
+ip dhcp pool FINANZAS
+ network 21.35.75.0 255.255.255.224
+ default-router 21.35.75.1
+ dns-server 8.8.8.8
+ip dhcp pool TI
+ network 21.35.75.64 255.255.255.224
+ default-router 21.35.75.65
+ dns-server 8.8.8.8
+ip dhcp pool WIFI
+ network 21.35.72.0 255.255.254.0
+ default-router 21.35.72.1
+ dns-server 8.8.8.8
+
+ip route 21.35.72.0 255.255.254.0 21.35.75.98
+ip route 21.35.74.0 255.255.255.128 21.35.75.98
+ip route 21.35.74.128 255.255.255.128 21.35.75.98
+ip route 21.35.75.0 255.255.255.224 21.35.75.98
+ip route 21.35.75.64 255.255.255.224 21.35.75.98
+ip route 21.35.64.0 255.255.248.0 21.35.75.106
+ip route 21.35.64.0 255.255.248.0 21.35.75.102 10
+ip route 21.35.75.32 255.255.255.224 21.35.75.106
+ip route 21.35.75.32 255.255.255.224 21.35.75.102 10
+ip route 21.35.75.128 255.255.255.248 21.35.75.106
+ip route 21.35.75.128 255.255.255.248 21.35.75.102 10
+ip route 0.0.0.0 0.0.0.0 209.165.200.226
+
+
+
+
+
+
+
+
+
+
